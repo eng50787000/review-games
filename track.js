@@ -46,7 +46,7 @@ const toast=t=>{const e=document.createElement('div');e.setAttribute('role','sta
 const seg=location.pathname.split('/').filter(x=>x&&x!='index.html').slice(-2),id=seg.join('/'),AD=window.TRACK_GAME||ADAPTERS[id];
 if(AD){
  const grade=seg[0];let timer,sent;
- const absorb=()=>{try{const s=load(AD.key,null);if(!s)return;const A=all(),G=A[grade]=A[grade]||{},isNew=!G[id],g=G[id]=Object.assign(empty(),G[id]),before=JSON.stringify(g),p0=gradePoints(G),m0=g.units.map((_,i)=>(medal(prog(g,i))||[0])[0]);
+ const absorb=()=>{try{const s=load(AD.key,null),A=all(),G=A[grade]=A[grade]||{};if(!s){if(!G[id]){G[id]=Object.assign(empty(),{title:AD.title,max:AD.max,units:AD.units()});put(KEY,A)}return}const isNew=!G[id],g=G[id]=Object.assign(empty(),G[id]),before=JSON.stringify(g),p0=gradePoints(G),m0=g.units.map((_,i)=>(medal(prog(g,i))||[0])[0]);
   g.title=AD.title;g.max=AD.max;g.units=AD.units();const r=AD.read(s);Object.assign(g.earned,r.ok);(r.cut||[]).forEach(q=>delete g.earned[q]);g.wrong=r.wrong;
   g.best=Math.max(g.best,s.best||0);const ex=Object.fromEntries(g.exams);(s.xs||[]).forEach(e=>ex[e[0]]=e[1]);g.exams=Object.entries(ex).map(([t,x])=>[+t,x]).sort((a,b)=>a[0]-b[0]).slice(-40);
   if(JSON.stringify(g)==before)return;const p1=gradePoints(G);g.last=Date.now();
