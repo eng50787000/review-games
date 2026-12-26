@@ -6,6 +6,9 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // كل لعبة: units = أسماء المراحل وعدد أسئلتها، read = الأسئلة المحلولة صح {رقم السؤال: رقم المرحلة}
+// ألعاب grade9/game/engine.js كلها بنفس الشكل
+const engine9=(key,title)=>({key,title,max:50,units:()=>US.map(u=>({t:UNITS[u].t,n:B.filter(b=>b.u==u).length})),
+ read:s=>{const ok={};for(const id in s.ok||{})if(byId[id])ok[id]=US.indexOf(byId[id].u);return{ok,wrong:Object.keys(s.bad||{}).filter(i=>byId[i]).length}}});
 const ADAPTERS={
  'grade4/english':{key:'adv1',title:'الإنجليزي',max:25,
   units:()=>[1,2,3,4].map(u=>({t:UNITS[u].ar,n:WORDS[u].length+GRAMMAR[u].length+1})).concat({t:'الإملاء',n:COMBINE.length}),
@@ -13,7 +16,8 @@ const ADAPTERS={
    for(const u of [1,2,3,4])if(((s.g||{})[u+'read']||0)>=2)ok['r:'+u]=u-1;return{ok,wrong:Object.keys(s.w||{}).length}}},
  'grade7/social':{key:'watan7',title:'الاجتماعيات',max:50,
   units:()=>[1,2,3,4].map(u=>({t:UNITS[u].t,n:B.filter(b=>b.u==u).length})),
-  read:s=>{const ok={};for(const id in s.ok||{})if(byId[id])ok[id]=byId[id].u-1;return{ok,wrong:Object.keys(s.bad||{}).filter(i=>byId[i]).length}}}
+  read:s=>{const ok={};for(const id in s.ok||{})if(byId[id])ok[id]=byId[id].u-1;return{ok,wrong:Object.keys(s.bad||{}).filter(i=>byId[i]).length}}},
+ 'grade9/islamic':engine9('islam9','الإسلامية'),'grade9/social':engine9('social9','الاجتماعيات')
 };
 const empty=()=>({title:'',max:0,units:[],earned:{},exams:[],best:0,wrong:0,last:0,days:{}});
 const pct=g=>g.max?Math.round(g.best/g.max*100):0;
