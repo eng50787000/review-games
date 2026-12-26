@@ -48,7 +48,7 @@ function home(){const W0=document.documentElement.clientWidth,s=W0<620?1:W0<900?
  <section class="hero"><svg class="land" viewBox="${-W/2} 0 ${W} 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${WORLD.hero({W,h:W/2,p:p/100})}</svg><div class="hi"><h1>${WORLD.hello}</h1><p>${left0(p)}</p><button class="btn cta" data-go="${go}">${nx?`${p?fm('كمّلي','نكمّل'):fm('ابدئي','نبدأ')}: ${UNITS[nx[0]].L[nx[1]]}`:'الاختبار التجريبي'}</button>${due>=5?`<button class="btn soft" data-go="due">مراجعة اليوم: ${AR(Math.min(10,due))} أسئلة من اللي طاف</button>`:''}</div></section>
  ${bands}<section class="fin"><svg class="land" viewBox="${-W/2} 0 ${W} 250" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${WORLD.fin({W,h:W/2})}</svg><div><h2>آخر محطة: الاختبار التجريبي</h2><p>${S.best?`أحسن نتيجة ${AR(S.best)} من ${AR(50)}`:`${AR(50)} درجة، مثل ورقة الاختبار`}</p><button class="btn cta" data-go="exam">${fm('ابدئي الاختبار','بدء الاختبار')}</button></div></section><footer>${WORLD.footer}</footer>`);
  M.classList.add('map');document.body.style.background=WORLD.finBg;
- const c=$('.cur');if(c&&p&&!home.y)scrollTo(0,c.offsetTop+c.parentNode.offsetTop-innerHeight*.42);else if(home.y)scrollTo(0,home.y)}
+ const c=$('.cur');if(c&&p&&!home.y){const y=c.offsetTop+c.parentNode.offsetTop-innerHeight*.42;scrollTo(0,y<330?0:y)}else if(home.y)scrollTo(0,home.y)}
 const left0=p=>p==100?fm('خلصتي كل المراحل. كفو عليج!','خلصت كل المراحل. كفو!'):p?`${AR(solved(B))} من ${AR(B.length)} سؤال خلصت`:WORLD.sub;
 addEventListener('scroll',()=>{if(M.classList.contains('map'))home.y=scrollY},{passive:true});
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=rw){rw=innerWidth;if(M.classList.contains('map')){home.y=0;home()}}});
