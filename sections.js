@@ -3,7 +3,10 @@ const SECTIONS=[
   {dir:'grade4',title:'الصف الرابع',color:'#0c7f95',subjects:[
     {dir:'english',title:'الإنجليزي',game:'مغامرة الإنجليزي',color:'#0c7f95'}]},
   {dir:'grade7',title:'الصف السابع',color:'#8a5210',subjects:[
-    {dir:'social',title:'الاجتماعيات',game:'رحلة الوطن العربي',color:'#8a5210'}]}
+    {dir:'social',title:'الاجتماعيات',game:'رحلة الوطن العربي',color:'#8a5210'}]},
+  {dir:'grade9',title:'الصف التاسع',color:'#0b5a5a',subjects:[
+    {dir:'islamic',title:'الإسلامية',game:'مراجعة الإسلامية',color:'#0b5a5a'},
+    {dir:'social',title:'الاجتماعيات',game:'مراجعة الاجتماعيات',color:'#1b4d70'}]}
 ];
 {
   const here=document.body.dataset.section,main=document.querySelector('main');
