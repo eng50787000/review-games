@@ -1,0 +1,4 @@
+// صور الكلمات: المفتاح هو الرمز نفسه، على خلفية ملونة. المقاس 0 0 200 150
+const ART={};PICQ.forEach((q,i)=>ART[q[1]]=`<rect width="200" height="150" rx="14" fill="${['#e3e6ff','#dff3e4','#ffe9df','#fff0cf'][q[0]-1]}"/><circle cx="100" cy="75" r="58" fill="#fff" opacity=".7"/><text x="100" y="106" font-size="84" text-anchor="middle">${q[1]}</text>`);
+ART.eiffel=ART['🔥'].replace(/<text.*/,'<path d="M97 16h6l3 34q3 34 30 66h-20q-6-16-16-16t-16 16H64q27-32 30-66z" fill="#8a6a4a"/><path d="M88 52h24M80 84h40" stroke="#5a4334" stroke-width="6" stroke-linecap="round"/><path d="M97 58l8 20M103 58l-8 20M92 90l-12 20M108 90l12 20" stroke="#fff0cf" stroke-width="2"/><path d="M58 118h84" stroke="#5cae4d" stroke-width="6" stroke-linecap="round"/>');
+const art=(k,c='')=>`<svg class="${c}" viewBox="0 0 200 150" aria-hidden="true">${ART[k]}</svg>`;

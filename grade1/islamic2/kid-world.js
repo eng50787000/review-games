@@ -1,0 +1,14 @@
+// خريطة ألعاب أولى: نفس الطريق والتلال لكل المواد، والمادة تعطي ألوانها ورموزها بملف world.js
+const kidWorld=o=>{const{P,L,R,C,N,at,sd}=D,em=(k,z=60)=>`<text y="${-z*.12}" font-size="${z}" text-anchor="middle">${k}</text>`,mid=(k,z=58)=>`<text y="${z*.36}" font-size="${z}" text-anchor="middle">${k}</text>`,fill=c=>R(-52,-52,104,104,c);
+const tx=(s,c,z=34)=>()=>fill(c)+`<text y="${z*.36}" font-size="${z}" font-weight="800" font-family="Alx,Plx,sans-serif" text-anchor="middle" fill="#fff">${s}</text>`,pic=(k,c,z)=>()=>fill(c)+mid(k,z);
+const art=(s,k=.72)=>{const m=s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),b=s.slice(s.indexOf('>')+1,s.lastIndexOf('</svg>'));return()=>`<g transform="translate(${-m[1]*k/2} ${-m[2]*k/2}) scale(${k})">${b}</g>`};
+const I=o.icons({tx,pic,art}),e2=k=>()=>sd(24)+em(k,64),g=[...o.glyphs];
+const deco=f=>x=>{const{h,H:Q,r}=x;return N(Math.round(Q/150)*Math.max(2,Math.round(h/150)),i=>at(f(i,r),(r()*2-1)*h,130+r()*(Q-160),.8+r()*.7))},dg=deco((i,r)=>`<text font-size="44" font-weight="800" font-family="Alx,Plx" fill="#ffffff33" text-anchor="middle">${g[r()*g.length|0]}</text>`),bub=deco((i,r)=>C(0,0,10+r()*16,'#ffffff24'));
+const road=(seg,on)=>L(seg.join(''),30,'#00000024','transform="translate(0 5)"')+L(seg.join(''),28,'#fff')+seg.map((s,i)=>L(s,15,on(i)?'#ffb300':'#c9d3dc')+L(s,3,on(i)?'#fff1c4':'#eef2f5','stroke-dasharray="2 14"')).join('');
+const bands=o.bands.map(([gr,rim,t,l],k)=>{const p=i=>e2(l[i%l.length]);return{g:gr,rim,t,ground:k%2?bub:dg,gaps:[[[p(0),-10,34,1.05],[p(1),44,52,.8]],[[p(2),4,44,1.15]],[[p(3),-20,30,.9],[p(4),40,48,.95]],[[p(1),4,44,1.1]]],side:l.map((_,i)=>p(i))}}),b0=o.bands[0],bz=o.bands[o.bands.length-1],[h1,h2,h3,h4]=o.hero;
+return{key:o.key,title:o.title,shape:'circle',row:166,tokBase:'#00000040',album:'النجوم',hello:o.title,sub:o.sub,confetti:1,lessons:o.lessons,lesson:o.lesson,vids:{},
+ say:['كلها صح! 🎉','شغل ممتاز! 👏','بداية حلوة 🌱'],good:['صح! ⭐','ممتاز! 🌟','أحسنت الاختيار 👍','بالضبط! ✨'],won:'صورة جديدة انضافت للمجموعة! 🎁',albNote:'نجمتين بأي درس تفتح صورته.',finT:'وصلنا آخر الطريق 🏁',
+ icon:(u,i)=>I[u-1][i](),trophy:()=>fill('#1f3f7a')+mid('🏆',60),marker:()=>`<g transform="translate(0 -4)">${em(o.mark,84)}</g>`,road,bands,
+ hero:({W,h})=>R(-h,0,W,330,o.sky)+C(Math.min(h-20,330),40,34,'#ffd34d')+at(D.cloud('#fff',.95),-Math.min(h-30,330),58,1.1)+P(`M${-h} 252Q${-h*.6} 184 ${-h*.25} 230T${h*.35} 218T${h} 206V330H${-h}z`,o.hill)+P(`M${-h} 286Q${-h*.4} 240 0 272T${h} 258V330H${-h}z`,b0[0])+at(e2(h1)(),-Math.min(h-46,300),292,1.2)+at(e2(h2)(),-Math.min(h-112,210),290,.85)+at(e2(h3)(),Math.min(h-108,210),290,.7)+at(e2(h4)(),Math.min(h-50,300),290,1),edge0:1,
+ fin:({W,h})=>R(-h,0,W,250,bz[0])+P(`M${-h} 56Q${-h/2} 26 0 48T${h} 36V250H${-h}z`,bz[1])+at(em(o.mark,70),0,100,1)+at(em('🎈',60),-Math.min(h-46,240),98,1)+at(em('🏆',60),Math.min(h-46,240),98,1),finBg:bz[1],
+ footer:o.footer+' صفحة عائلية وليست موقعاً رسمياً.<br><a class="all" href="../">كل المواد</a>'}};

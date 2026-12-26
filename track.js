@@ -7,8 +7,8 @@ const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 // كل لعبة: units = أسماء المراحل وعدد أسئلتها، read = الأسئلة المحلولة صح {رقم السؤال: رقم المرحلة}
 // ألعاب grade9/game/engine.js كلها بنفس الشكل
-const engine9=(key,title)=>({key,title,max:50,units:()=>US.map(u=>({t:UNITS[u].t,n:B.filter(b=>b.u==u).length})),
- read:s=>{const ok={};for(const id in s.ok||{})if(byId[id])ok[id]=US.indexOf(byId[id].u);return{ok,wrong:Object.keys(s.bad||{}).filter(i=>byId[i]).length}}});
+const engine9=(key,title)=>({key,title,max:typeof GAME=='undefined'?50:GAME.exam?GAME.total||50:0,units:()=>US.map(u=>({t:UNITS[u].t,n:B.filter(b=>b.u==u).length})),
+ read:s=>{const ok={};for(const id in s.ok||{})if(byId[id])ok[id]=US.indexOf(byId[id].u);return{ok,wrong:Object.keys(s.bad||{}).filter(i=>byId[i]).length,cut:typeof LKQ=='undefined'?[]:LKQ}}});
 const ADAPTERS={
  'grade4/english':{key:'adv1',title:'الإنجليزي',max:25,
   units:()=>[1,2,3,4].map(u=>({t:UNITS[u].ar,n:WORDS[u].length+GRAMMAR[u].length+1})).concat({t:'الإملاء',n:COMBINE.length}),
@@ -17,7 +17,7 @@ const ADAPTERS={
  'grade7/social':{key:'watan7',title:'الاجتماعيات',max:50,
   units:()=>[1,2,3,4].map(u=>({t:UNITS[u].t,n:B.filter(b=>b.u==u).length})),
   read:s=>{const ok={};for(const id in s.ok||{})if(byId[id])ok[id]=byId[id].u-1;return{ok,wrong:Object.keys(s.bad||{}).filter(i=>byId[i]).length}}},
- 'grade9/islamic':engine9('islam9','الإسلامية'),'grade9/social':engine9('social9','الاجتماعيات')
+ 'grade1/math2':engine9('math1b','الرياضيات، الفصل الثاني'),'grade1/english2':engine9('eng1b','الإنجليزي، الفصل الثاني'),'grade1/science2':engine9('sci1b','العلوم، الفصل الثاني'),'grade1/islamic2':engine9('islam1b','الإسلامية، الفصل الثاني'),'grade4/math2':engine9('math4b','الرياضيات، الفصل الثاني'),'grade4/english2':engine9('eng4b','الإنجليزي، الفصل الثاني'),'grade4/science2':engine9('sci4b','العلوم، الفصل الثاني'),'grade4/islamic2':engine9('isl4b','الإسلامية، الفصل الثاني'),'grade7/science2':engine9('sci7b','العلوم، الفصل الثاني'),'grade7/math2':engine9('math7b','الرياضيات، الفصل الثاني'),'grade7/english2':engine9('eng7b','الإنجليزي، الفصل الثاني'),'grade7/islamic2':engine9('islam7b','الإسلامية، الفصل الثاني'),'grade9/islamic':engine9('islam9','الإسلامية'),'grade9/social':engine9('social9','الاجتماعيات'),'grade9/science2':engine9('sci9b','العلوم، الفصل الثاني'),'grade9/math2':engine9('math9b','الرياضيات، الفصل الثاني'),'grade9/english2':engine9('eng9b','الإنجليزي، الفصل الثاني'),'grade9/islamic2':engine9('isl9b','الإسلامية، الفصل الثاني')
 };
 const empty=()=>({title:'',max:0,units:[],earned:{},exams:[],best:0,wrong:0,last:0,days:{}});
 const pct=g=>g.max?Math.round(g.best/g.max*100):0;
@@ -47,10 +47,10 @@ const seg=location.pathname.split('/').filter(x=>x&&x!='index.html').slice(-2),i
 if(AD){
  const grade=seg[0];let timer,sent;
  const absorb=()=>{try{const s=load(AD.key,null);if(!s)return;const A=all(),G=A[grade]=A[grade]||{},isNew=!G[id],g=G[id]=Object.assign(empty(),G[id]),before=JSON.stringify(g),p0=gradePoints(G),m0=g.units.map((_,i)=>(medal(prog(g,i))||[0])[0]);
-  g.title=AD.title;g.max=AD.max;g.units=AD.units();const r=AD.read(s);Object.assign(g.earned,r.ok);g.wrong=r.wrong;
+  g.title=AD.title;g.max=AD.max;g.units=AD.units();const r=AD.read(s);Object.assign(g.earned,r.ok);(r.cut||[]).forEach(q=>delete g.earned[q]);g.wrong=r.wrong;
   g.best=Math.max(g.best,s.best||0);const ex=Object.fromEntries(g.exams);(s.xs||[]).forEach(e=>ex[e[0]]=e[1]);g.exams=Object.entries(ex).map(([t,x])=>[+t,x]).sort((a,b)=>a[0]-b[0]).slice(-40);
   if(JSON.stringify(g)==before)return;const p1=gradePoints(G);g.last=Date.now();
-  if(!isNew){const d=day(g.last);g.days[d]=(g.days[d]||0)+p1-p0;const old=Object.keys(g.days).sort().slice(0,-60);old.forEach(k=>delete g.days[k]);
+  if(!isNew){const d=day(g.last);g.days[d]=(g.days[d]||0)+Math.max(0,p1-p0);const old=Object.keys(g.days).sort().slice(0,-60);old.forEach(k=>delete g.days[k]);
    const gift=gifts().list.find(x=>x.grade==grade&&!x.given&&p0<x.pts&&p1>=x.pts);const i=g.units.findIndex((u,i)=>(medal(prog(g,i))||[0])[0]>(m0[i]||0));
    if(gift)toast('🎁 وصلنا للهدية: '+(gift.surprise?'مفاجأة':gift.name));else if(i>=0)toast(`🏅 وسام ${medal(prog(g,i))[1]}: ${g.units[i].t}`)}
   put(KEY,A);clearTimeout(sent);sent=setTimeout(()=>sync(grade).catch(()=>{}),3000)}catch(e){console.warn('follow',e)}};
