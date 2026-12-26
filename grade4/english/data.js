@@ -10,7 +10,7 @@ smart|ذكي|🤓|Sara is _ . She always gets full marks.|dairy,wisely,rest
 rest|يرتاح|🛋️|I am tired. I need to _ .|spend,warm up,run
 habit|عادة|🪥|Brushing your teeth every day is a good _ .|stadium,app,coach
 cycling|ركوب الدراجة|🚴|I ride my bike every day. I like _ .|swimming,reading,cooking
-do judo|يلعب جودو|🥋|They wear white clothes and _ .|get ready,rest,spend
+do judo|يلعب جودو|🥋|My brother goes to the club to _ . He has a black belt.|look for,hydrated,spend
 spend|يقضي (الوقت)|⏳|Don't _ all your time on video games.|stretch,rest,warm up
 wisely|بحكمة|🦉|Use your time _ . Don't waste it.|excited,smart,sharp
 sharp|حادّ / نشيط الذهن|✨|Good sleep keeps your brain _ .|dairy,sleepy,sad
@@ -20,7 +20,7 @@ walkathon|ماراثون مشي|🚶|Many people walked together in the _ .|prot
 excited|متحمّس|🤩|The trip is tomorrow! I am so _ .|hydrated,sharp,dairy
 get ready|يستعدّ|🎒|Pack your bag and _ for school.|do judo,rest,spend
 hydrated|مرتوي بالماء|💧|Drink water to stay _ .|excited,interesting,hungry
-warm up|يسخّن (قبل الرياضة)|🔥|Players _ before the match starts.|sleep,eat lunch,go home
+warm up|يسخّن (قبل الرياضة)|🔥|Players run slowly and stretch to _ before the match.|sleep,eat lunch,go home
 table tennis|تنس الطاولة|🏓|We hit a small ball on a table when we play _ .|football,judo,basketball
 grain|حبوب|🌾|Wheat is a _ . We use it to make bread.|vitamin,coach,dairy
 energy|طاقة|⚡|Breakfast gives you _ to play and think.|habit,stadium,app
@@ -34,7 +34,7 @@ politely|بأدب|🙇|Say "please" and "thank you". Always speak _ .|loudly,ago
 decorate|يزيّن|🎀|We _ the house with flags and lights.|carry,attend,offer
 beads|خرز|📿|She made a necklace with colourful _ .|blocks,parades,speeches
 block|قطعة (سكنية)|🏘️|Our house is in Salmiya, _ 9.|pillar,anthem,speech
-attend|يحضر (حفلة أو حدث)|🎟️|We are going to _ a wedding party tonight.|carry,decorate,offer
+attend|يحضر (حفلة أو حدث)|🎟️|We are going to _ a wedding party tonight.|carry,sing,offer
 concert|حفلة موسيقية|🎤|We listened to beautiful music at the _ .|pillar,discount,block
 journey|رحلة (سفر)|🐪|Hajj is a special _ to Makkah.|discount,concert,rooftop
 pillar|ركن / عمود|🕋|Hajj is the fifth _ of Islam.|block,parade,concert
@@ -53,7 +53,7 @@ offer|يقدّم / يعرض|🎁|Shops _ good prices in February.|sing,wear,atte
 discount|خصم / تخفيض|🏷️|This dress is cheaper today. It has a _ .|speech,pillar,concert
 free|مجاني / حرّ|🆓|I didn't pay money for it. It was _ .|patient,traditional,heavy
 proudly|بفخر|🇰🇼|I love my country, so I wave my flag _ .|sadly,ago,traditional`,
-3:`hoop|حلقة|⭕|The dolphin jumped inside a big red _ .|bone,ticket,shrimp
+3:`hoop|حلقة|⭕|The dolphin jumped through a big red _ .|bone,ticket,shrimp
 trainer|مدرّب (حيوانات)|🧑‍🏫|The _ teaches the dolphins new tricks.|hoop,shrimp,bone
 signal|إشارة|👋|The dolphin jumps when the trainer gives a _ with his hand.|bone,snake,ticket
 through|من خلال|🚪|We walked _ the door to go inside.|under,ago,then
@@ -65,10 +65,10 @@ spray|يرشّ (حبر أو ماء)|🫧|Octopuses _ ink when they are in danger
 change|يغيّر|🎨|Some octopuses can _ their colour.|splash,camp,migrate
 hide|يختبئ|🙈|The lizard can _ under a rock.|shine,spray,change
 bone|عظمة|🦴|My dog likes to eat a _ .|signal,hoop,ticket
-shiny|لامع|💎|My mum has a _ gold ring.|wild,curved,hungry
+shiny|لامع|💎|My mum has a _ gold ring.|wild,sleepy,hungry
 shine|يلمع / يضيء|🌟|The stars _ at night.|hide,camp,splash
 camp|يخيّم|⛺|In winter, we _ in the desert.|shine,spray,migrate
-wild|برّي / متوحّش|🐺|A fox is not a pet. It is a _ animal.|shiny,curved,small
+wild|برّي / متوحّش|🐺|A fox is not a pet. It is a _ animal.|shiny,curved,thankful
 lizard|سحلية|🦎|The _ is a small desert animal with four legs and a long tail.|octopus,shrimp,dolphin
 gazelle|غزال|🦌|The _ is an animal that runs very fast in the desert.|octopus,turtle,shrimp
 snake|ثعبان|🐍|The _ is long and has no legs.|gazelle,lizard,flamingo
@@ -86,13 +86,13 @@ lie on|تقع على|🗺️|Kuwait and Qatar _ the Arabian Gulf.|ring,relax,loo
 meaning|معنى|💡|Use a dictionary to find the _ of the new word.|island,trip,hotel
 capital|عاصمة|🏙️|Kuwait City is the _ of Kuwait.|currency,island,poem
 currency|عملة|💵|The Dinar is the _ of Kuwait.|capital,culture,castle
-peacefully|بسلام / بهدوء|😌|The baby is sleeping _ .|actually,politely,wisely
+peacefully|بسلام / بهدوء|😌|The baby is sleeping _ .|proudly,politely,wisely
 island|جزيرة|🏝️|Failaka is an _ . It has water all around it.|airport,castle,hotel
 right|صحيح|✅|Well done! Your answer is _ .|wrong,heavy,Japanese
-gulf|خليج|🌊|Kuwait is next to the Arabian _ .|Castle,Island,Capital
+gulf|خليج|🌊|Kuwait is next to the Arabian _ .|castle,island,capital
 Lebanon|لبنان|🇱🇧|Beirut is the capital of _ .|Japan,Oman,Qatar
 trip|رحلة|🧳|Our class went on a _ to the museum.|poem,currency,hotel
-relax|يسترخي|😎|After school, I like to _ on the sofa.|ring,lie,travel
+relax|يسترخي|😎|After school, I like to _ on the sofa.|ring,travel,spend
 hotel|فندق|🏨|When we travel, we sleep in a _ .|poem,magazine,museum
 Japan|اليابان|🗾|Tokyo is the capital of _ .|Lebanon,Kuwait,Oman
 Japanese|ياباني|🇯🇵|People in Japan speak _ .|Arabic,Kuwaiti,English
@@ -124,7 +124,7 @@ I _ going to sleep early tonight.|am|is|are|I معاها am دايماً`,
 2:`I _ my uncle two days ago.|visited|visit|visiting|ago يعني ماضي، فنختار visited
 We _ to the beach last week.|went|go|going|last week يعني ماضي، وماضي go هو went
 She _ a new dress an hour ago.|bought|buys|buying|ago يعني ماضي، وماضي buy هو bought
-They _ the classroom yesterday.|decorated|decorate|decorating|yesterday يعني ماضي، نضيف ed
+They _ the classroom yesterday.|decorated|decorate|decorating|yesterday يعني ماضي، والفعل آخره e فنضيف d بس
 He _ a story a month ago.|wrote|writes|writing|ago يعني ماضي، وماضي write هو wrote
 I _ my lunch three hours ago.|ate|eat|eating|ago يعني ماضي، وماضي eat هو ate
 They are going to _ a party next week.|organise|organised|organising|بعد going to الفعل يرجع لأصله
@@ -136,7 +136,7 @@ What _ dolphins do?|do|does|doing|dolphins جمع (they)، فنسأل بـ do
 A monkey _ trees.|climbs|climb|climbing|monkey واحد، فالفعل ياخذ s
 Birds _ to warm countries in winter.|migrate|migrates|migrating|birds جمع، فالفعل بدون s
 The octopus _ in the ocean.|lives|live|living|octopus واحد، فالفعل ياخذ s
-The whale is the _ animal in the sea.|biggest|bigger|big|قبلها the يعني "الأكثر"، نستخدم est
+The whale is the _ animal in the sea.|biggest|bigger|big|قبلها the يعني "الأكثر"، نستخدم est ونكرر حرف g
 A gazelle is _ than a turtle.|faster|fastest|fast|بعدها than يعني مقارنة بين اثنين، نستخدم er
 The giraffe is the _ animal in the zoo.|tallest|taller|tall|قبلها the يعني "الأكثر"، نستخدم est
 The ant is _ than the cat.|smaller|smallest|small|بعدها than، نستخدم er
