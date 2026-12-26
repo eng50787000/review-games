@@ -10,4 +10,5 @@ const SECTIONS=[
   const card=(href,color,title,sub)=>{const a=document.createElement('a'),s=document.createElement('small');a.href=href;a.style.background=color;a.textContent=title;s.textContent=sub;a.append(s);main.append(a)};
   if(here){const x=SECTIONS.find(s=>s.dir==here);document.title=x.title;document.querySelector('h1').textContent='مواد '+x.title;x.subjects.forEach(s=>card(s.dir+'/',s.color,s.title,s.game))}
   else SECTIONS.forEach(s=>card(s.dir+'/',s.color,s.title,s.subjects.map(x=>x.title).join('، ')));
+  {const a=document.createElement('a');a.href=(here?'../':'')+'results/';a.textContent='الدرجات والهدايا';a.className='res';document.querySelector('header').append(a)}
 }
